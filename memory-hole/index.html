@@ -68,8 +68,9 @@
             <div class="pane" id="pane-text" role="tabpanel" aria-labelledby="tab-text">
               <div class="paper" id="paper">
                 <label class="visually-hidden" for="message">Your message</label>
-                <textarea id="message" class="paper-text" rows="9" maxlength="2000" spellcheck="true" placeholder="Write what should not sit in a chat history forever. A password, a recovery code, an account number, something personal."></textarea>
+                <textarea id="message" class="paper-text" rows="9" maxlength="2000" spellcheck="false" autocorrect="off" autocomplete="off" placeholder="Write what should not sit in a chat history forever. A password, a door code, an account number, something personal."></textarea>
                 <p class="paper-count"><span id="count">0</span> / 2,000</p>
+                <p class="r-error" id="seed-warn" role="alert" hidden>This looks like a Bitcoin recovery phrase. Do not seal it here or anywhere online. Anyone who gets those words gets everything. Write them on paper, and seal only a note saying where they are kept.</p>
               </div>
             </div>
 
@@ -217,7 +218,7 @@
         <header class="section-head reveal">
           <p class="eyebrow eyebrow--gold">What this is for</p>
           <h2 class="h2" id="purpose-title">Your chats remember <em>everything.</em></h2>
-          <p class="lede">Passwords, recovery codes and scanned documents sit in message histories and inboxes for years. Backed up to the cloud, scanned, and one hack away from strangers.</p>
+          <p class="lede">Passwords, account details and scanned documents sit in message histories and inboxes for years. Backed up to the cloud, scanned, and one hack away from strangers.</p>
         </header>
         <ol class="points">
           <li class="reveal"><h3>Seal it here</h3><p>Your message or file is locked on this device with AES-256. Nothing is uploaded. There is no server to hold it.</p></li>
@@ -235,7 +236,8 @@
           <h2 class="h2" id="limits-title">Honest <em>limits.</em></h2>
         </header>
         <ul class="limit-list">
-          <li class="reveal"><h3>It cannot make a link forget.</h3><p>There is no server, so nothing can delete the sealed copy from the chat that carried it. What we promise instead: without the passphrase, it never opens. Not today, not in ten years.</p></li>
+          <li class="reveal"><h3>It cannot make a link forget.</h3><p>There is no server, so nothing can delete the sealed copy from the chat that carried it. What we promise instead: without the passphrase, it stays shut. Guessing the generated words would keep a single high-end graphics card busy for thousands of years. A large budget could go faster, so for secrets that must last decades, use more words.</p></li>
+          <li class="reveal"><h3>Not for Bitcoin recovery words.</h3><p>Those should never be typed into a phone, a computer or a website. Not even this one. Seal a note saying where they are kept instead.</p></li>
           <li class="reveal"><h3>The passphrase is the whole lock.</h3><p>Send it in the same chat as the link and the seal is decoration. The generated words carry about 51 bits, and every guess costs 600,000 rounds of hashing. A short password of your own is far weaker.</p></li>
           <li class="reveal"><h3>If you both use Signal, use Signal.</h3><p>Memory Hole is for when the other person will not or cannot. And no tool can protect a message on a device that is already compromised.</p></li>
         </ul>

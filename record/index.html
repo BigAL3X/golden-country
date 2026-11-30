@@ -94,7 +94,7 @@
 
               <div class="paper" id="paper" hidden>
                 <label class="visually-hidden" for="text">Your writing</label>
-                <textarea id="text" class="paper-text" rows="9" spellcheck="true" placeholder="Paste or write it here. A post, a poem, a prediction, an idea you want to be able to say you had first."></textarea>
+                <textarea id="text" class="paper-text" rows="9" spellcheck="false" autocorrect="off" placeholder="Paste or write it here. A post, a poem, a prediction, an idea you want to be able to say you had first."></textarea>
                 <p class="paper-count" id="text-count">0 characters</p>
               </div>
 
@@ -202,7 +202,7 @@
               <details class="paste" id="paste">
                 <summary>The original is writing, not a file? Paste it instead</summary>
                 <label class="visually-hidden" for="check-text">The original writing</label>
-                <textarea class="field paste-text" id="check-text" rows="6" placeholder="Paste the exact writing that was sealed"></textarea>
+                <textarea class="field paste-text" id="check-text" rows="6" spellcheck="false" autocorrect="off" placeholder="Paste the exact writing that was sealed"></textarea>
               </details>
 
               <button class="btn btn--solid" id="check-go" type="button" disabled>Check it</button>

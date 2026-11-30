@@ -89,10 +89,12 @@ a { color: inherit; text-decoration: none; }
   color: var(--c-ink);
   font-family: var(--f-mono);
   font-size: var(--t-small);
-  transform: translateY(-200%);
+  /* Park it fully above the screen, clear of any notch inset. */
+  transform: translateY(calc(-100% - var(--safe-top) - var(--s-3) - 1rem));
   transition: transform var(--d-fast) var(--ease-out);
 }
-.skip:focus { transform: none; }
+/* Show only for keyboard users, not after a tap or an in-app browser's auto focus. */
+.skip:focus-visible { transform: none; }
 
 /* Type helpers */
 

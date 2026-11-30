@@ -7,7 +7,7 @@
 */
 "use strict";
 
-var VERSION = "gc-2026-11-29-4";
+var VERSION = "gc-2026-11-30-1";
 
 var SHELL = [
   "/",

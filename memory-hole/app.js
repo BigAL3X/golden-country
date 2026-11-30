@@ -68,8 +68,16 @@
     $("#tab-" + t).addEventListener("click", function () { setTab(t); });
   });
 
+  // Warn if the message looks like a Bitcoin recovery phrase: 12 to 24 plain words.
+  function looksLikeSeed(text) {
+    var words = String(text).trim().toLowerCase().split(/\s+/);
+    return [12, 15, 18, 21, 24].indexOf(words.length) > -1 &&
+      words.every(function (w) { return /^[a-z]{3,8}$/.test(w); });
+  }
+
   $("#message").addEventListener("input", function () {
     $("#count").textContent = $("#message").value.length.toLocaleString("en-GB");
+    $("#seed-warn").hidden = !looksLikeSeed($("#message").value);
     ready();
   });
 
