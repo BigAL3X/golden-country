@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Telescreen · Golden Country</title>
+  <meta name="description" content="See what your browser gives away to every site you visit. Drawn as an eye. Nothing leaves your device.">
+  <meta name="theme-color" content="#0c0f10">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golden Country">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/shared/icons/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+  <link rel="preload" href="/shared/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/shared/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/telescreen/telescreen.css">
+  <script src="/shared/gc.js"></script>
+  <script src="/telescreen/read.js" defer></script>
+  <script src="/telescreen/iris.js" defer></script>
+  <script src="/telescreen/words.js" defer></script>
+  <script src="/telescreen/app.js" defer></script>
+</head>
+<body class="ts">
+  <a class="skip" href="#main">Skip to the telescreen</a>
+
+  <nav class="site-nav" aria-label="Site">
+    <div class="wrap">
+      <a class="brand" href="/#toolbox">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        Golden Country
+      </a>
+      <button class="ts-proof" id="proof" type="button" aria-describedby="proof-tip">
+        <span class="ts-proof-dot" aria-hidden="true"></span>
+        <span><span id="proof-count">0</span> sent</span>
+      </button>
+      <span class="visually-hidden" id="proof-tip">Requests from this page to other servers, counted live by your browser.</span>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- The telescreen -->
+    <section class="stage" aria-labelledby="ts-title">
+      <div class="wrap stage-grid">
+
+        <div class="set">
+          <div class="glass" id="glass">
+            <canvas class="eye" id="eye" role="img" aria-label="Your browser's fingerprint, drawn as an eye. It appears as each detail is read."></canvas>
+
+            <div class="glass-intro" id="intro">
+              <p class="eyebrow">No. 02 · See</p>
+              <h1 class="ts-title display" id="ts-title">Telescreen</h1>
+              <p class="ts-line">In <cite>1984</cite>, a screen on every wall watched you back. This one shows you what it sees.</p>
+              <p class="ts-ask">Every site you open can read your browser without asking. <strong>We're asking.</strong></p>
+              <button class="look" id="look" type="button">
+                <span class="look-ring" aria-hidden="true"></span>
+                <span>Look</span>
+              </button>
+              <p class="ts-fine">Read on your device. Nothing stored. Nothing sent.</p>
+            </div>
+
+            <p class="glass-caption" id="caption" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <aside class="readout" id="readout" aria-label="What the telescreen reads">
+          <div class="readout-head">
+            <p class="eyebrow" id="readout-state">What it can read</p>
+            <button class="readout-skip" id="skip" type="button" hidden>Skip ahead</button>
+          </div>
+          <p class="readout-intro" id="readout-intro">Eleven details any website can read the moment you arrive. No permission prompt. Press Look and watch each one turn into part of an eye.</p>
+          <ol class="lines" id="lines"></ol>
+          <p class="readout-hint" id="readout-hint" hidden>Tap any part of the eye, or any line, to see what drew it.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- What this is for -->
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--gold">What this is for</p>
+          <h2 class="h2" id="purpose-title">You can clear your cookies. <em>You can't clear this.</em></h2>
+        </header>
+        <ol class="purpose-list">
+          <li class="reveal">
+            <span class="purpose-no">01</span>
+            <h3>What it shows</h3>
+            <p>Every website can read a dozen details about your browser the moment you arrive. Your screen, your timezone, your fonts, your graphics chip. No permission needed. Telescreen shows you all of them.</p>
+          </li>
+          <li class="reveal">
+            <span class="purpose-no">02</span>
+            <h3>Why it matters</h3>
+            <p>Put together, those details work like a fingerprint. Ad networks, data brokers and anti-fraud systems use them to recognise you from site to site, even after you clear your cookies or open a private window.</p>
+          </li>
+          <li class="reveal">
+            <span class="purpose-no">03</span>
+            <h3>What you get</h3>
+            <p>A clear picture of what gives you away, and simple steps for your own browser to blend back into the crowd. Online, looking ordinary is the best hiding place.</p>
+          </li>
+        </ol>
+        <p class="purpose-cta reveal" id="purpose-cta"><a class="text-link" href="#main">Press Look to begin</a>. Nothing you do here is stored or sent.</p>
+      </div>
+    </section>
+
+    <div id="results" hidden>
+
+      <!-- Your Party number -->
+      <section class="party" aria-labelledby="party-title">
+        <div class="wrap party-inner">
+          <p class="eyebrow eyebrow--gold reveal">Your Party number</p>
+          <h2 class="party-name display reveal" id="party-title"><span id="party-number">0000</span> <em id="party-name">Smith W.</em></h2>
+          <p class="lede reveal">In <cite>1984</cite>, Winston was 6079 Smith W. This is yours. It was made from your browser alone. No name, no account, no cookie.</p>
+
+          <div class="challenge reveal">
+            <p class="eyebrow">Try this</p>
+            <p class="challenge-text">Open this page in a <strong>private window</strong> and press Look again.</p>
+            <div class="challenge-outcomes">
+              <div>
+                <h3>Same number?</h3>
+                <p>We saved nothing. Your browser simply handed over the same details again. That is how sites follow you after you clear your cookies.</p>
+              </div>
+              <div>
+                <h3>Different number?</h3>
+                <p>Your browser is scrambling the details. It is fighting back. Good.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The crowd -->
+      <section class="crowd" aria-labelledby="crowd-title">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">The crowd</p>
+            <h2 class="h2" id="crowd-title"><span id="crowd-head">Hiding in a crowd.</span></h2>
+            <p class="lede" id="crowd-lede">Privacy online is not being invisible. It is looking like everyone else.</p>
+          </header>
+          <div class="crowd-stage reveal">
+            <canvas class="crowd-canvas" id="crowd" aria-hidden="true"></canvas>
+            <ol class="crowd-steps" id="crowd-steps" aria-label="How each detail narrowed the crowd"></ol>
+          </div>
+          <p class="crowd-note reveal">An illustration, not a measurement. How much each detail narrows the crowd is a rule of thumb drawn from published fingerprinting research, which finds fonts, the canvas test, the browser string and the graphics chip most identifying. We keep no records of other visitors, so we cannot count the real crowd. Nobody honest can.</p>
+        </div>
+      </section>
+
+      <!-- The file -->
+      <section class="file" aria-labelledby="file-title">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow">Your file</p>
+            <h2 class="h2" id="file-title">What a stranger's site <em>can tell.</em></h2>
+            <p class="lede">Any website could work this out in under a second, without asking. Here it is in plain English.</p>
+          </header>
+          <div class="file-groups" id="file"></div>
+        </div>
+      </section>
+
+      <!-- The way out -->
+      <section class="out" aria-labelledby="out-title">
+        <div class="wrap">
+          <header class="section-head reveal">
+            <p class="eyebrow eyebrow--gold">The way out</p>
+            <h2 class="h2" id="out-title">Blend <em>back in.</em></h2>
+            <p class="lede" id="out-lede">What would help most, for your browser, in order.</p>
+          </header>
+          <ol class="out-list" id="out"></ol>
+        </div>
+      </section>
+
+      <!-- Keep your eye -->
+      <section class="keep" aria-labelledby="keep-title">
+        <div class="wrap keep-grid">
+          <div class="keep-copy reveal">
+            <p class="eyebrow">Keep it</p>
+            <h2 class="h2" id="keep-title">Your eye, <em>on paper.</em></h2>
+            <p class="lede">Save your eye as a poster. It is made on your device. It holds no raw data, only the drawing and your Party number.</p>
+            <div class="keep-actions">
+              <a class="btn" id="save" href="#" download="telescreen.png">Save the poster</a>
+              <button class="btn btn--quiet" id="again" type="button">Look again</button>
+            </div>
+          </div>
+          <figure class="keep-fig reveal">
+            <img id="poster" alt="Your Telescreen poster: your eye and Party number.">
+          </figure>
+        </div>
+      </section>
+
+      <!-- Proof -->
+      <section class="proof" aria-labelledby="proof-title">
+        <div class="wrap">
+          <div class="check reveal">
+            <div class="check-head">
+              <p class="eyebrow eyebrow--gold">Check it yourself</p>
+              <h2 class="check-title display" id="proof-title">This page sent <span id="proof-big">nothing</span>.</h2>
+            </div>
+            <ol class="check-steps">
+              <li>
+                <h3>Watch the network.</h3>
+                <p>Open developer tools, choose the Network tab, and press Look again. Every file comes from this site. Nothing goes out.</p>
+              </li>
+              <li>
+                <h3>Pull the plug.</h3>
+                <p>Turn on airplane mode and press Look again. It still works, because it never needed the connection.</p>
+              </li>
+              <li>
+                <h3>Read the lock on the door.</h3>
+                <p>This page's security policy forbids it from connecting anywhere at all: <code>connect-src 'none'</code>. Your browser enforces it. Here it is in full:</p>
+              </li>
+            </ol>
+            <pre class="csp" id="csp" tabindex="0" aria-label="This page's Content Security Policy"></pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        <span>Golden Country</span>
+      </div>
+      <p class="foot-tag">#DownWithBigBrother</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/#toolbox">All tools</a>
+        <a href="/why/">Why Golden Country</a>
+        <a href="/#rules">The rules</a>
+      </nav>
+      <p class="foot-fine">Telescreen reads only what any website can read. It asks for no permissions, stores nothing, and sends nothing.</p>
+    </div>
+  </footer>
+</body>
+</html>

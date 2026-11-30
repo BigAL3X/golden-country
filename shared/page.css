@@ -1,0 +1,141 @@
+/*
+  Inner pages: Why Golden Country, and the holding page for each tool.
+  A shorter sky with the same low sun, then calm reading space.
+*/
+
+.page-head {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: calc(var(--safe-top) + clamp(8rem, 22svh, 13rem));
+  padding-bottom: var(--s-8);
+  background: linear-gradient(to bottom, #050506 0%, #0b0a09 45%, #1d160c 88%, #2e2311 100%);
+  border-bottom: 1px solid rgba(212, 171, 95, 0.22);
+}
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 72% 100%, rgba(246, 205, 130, 0.30), rgba(222, 160, 80, 0.08) 45%, transparent 70%);
+}
+.page-head .display {
+  margin-top: var(--s-4);
+  font-size: clamp(3.4rem, 1.6rem + 8vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.page-head .display em { font-style: italic; color: var(--c-gold); }
+.page-head .lede { margin-top: var(--s-5); }
+
+.article {
+  padding-block: var(--s-8) var(--s-9);
+}
+.article-body {
+  display: grid;
+  gap: var(--s-8);
+  max-width: 44rem;
+}
+.chapter { display: grid; gap: var(--s-4); }
+.chapter h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.chapter p {
+  font-size: 1.125rem;
+  color: var(--c-paper-2);
+  text-wrap: pretty;
+}
+.chapter p strong { color: var(--c-paper); font-weight: 500; }
+
+.pull {
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--c-paper);
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-gold);
+  text-wrap: balance;
+}
+.pull em { font-style: italic; color: var(--c-gold); }
+
+.glossary {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+.glossary > div {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--c-line);
+}
+.glossary dt {
+  font-family: var(--f-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.glossary dt small {
+  display: block;
+  margin-top: var(--s-1);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+.glossary dd { color: var(--c-paper-2); }
+@media (min-width: 760px) {
+  .glossary > div { grid-template-columns: 14rem 1fr; gap: var(--s-6); }
+}
+
+.mark {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.6rem + 2.4vw, 2rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-paper);
+  overflow-wrap: anywhere;
+}
+
+/* Tool holding page */
+
+.workshop {
+  padding-block: var(--s-8) var(--s-9);
+}
+.workshop-card {
+  display: grid;
+  gap: var(--s-6);
+  max-width: 44rem;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-ink-raised);
+}
+.workshop-glyph { width: 88px; color: var(--c-gold); }
+.workshop-glyph svg { width: 100%; height: auto; }
+.workshop-card h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-h3);
+  line-height: 1.05;
+}
+.workshop-card p { color: var(--c-paper-2); }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.06em;
+  color: var(--c-paper-2);
+  transition: color var(--d-fast) ease, gap var(--d-med) var(--ease-out);
+}
+.back::before { content: "\2190"; font-family: var(--f-text); }
+.back:hover { color: var(--c-gold); gap: 1em; }
+
+.chapter .eyebrow { font-size: var(--t-micro); color: var(--c-paper-3); }

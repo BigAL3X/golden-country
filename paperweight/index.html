@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Paperweight · Golden Country</title>
+  <meta name="description" content="Turn any key or address into a one-of-a-kind glass paperweight with a name you can say aloud. Catch swapped and mistyped keys at a glance. Nothing leaves your device.">
+  <meta name="theme-color" content="#0a0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golden Country">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/shared/icons/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+  <link rel="preload" href="/shared/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/paperweight/paperweight.css">
+  <script src="/shared/gc.js"></script>
+  <script src="/shared/words.js" defer></script>
+  <script src="/paperweight/keys.js" defer></script>
+  <script src="/paperweight/names.js" defer></script>
+  <script src="/paperweight/render.js" defer></script>
+  <script src="/paperweight/book.js" defer></script>
+  <script src="/paperweight/app.js" defer></script>
+</head>
+<body class="pw">
+  <a class="skip" href="#key">Skip to the key box</a>
+
+  <nav class="site-nav" aria-label="Site">
+    <div class="wrap">
+      <a class="brand" href="/#toolbox">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        Golden Country
+      </a>
+      <button class="chip" id="proof" type="button" aria-describedby="proof-tip">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span><span id="proof-count">0</span> sent</span>
+      </button>
+      <span class="visually-hidden" id="proof-tip">Requests from this page to other servers, counted live by your browser.</span>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- The vitrine -->
+    <section class="stage" aria-labelledby="pw-title">
+      <div class="wrap stage-grid">
+
+        <figure class="vitrine" id="vitrine">
+          <canvas class="pw-canvas" id="pw" role="img" aria-label="An empty glass paperweight. Paste a key to grow the coral inside it."></canvas>
+          <figcaption class="vitrine-hint" id="hint">Drag to turn it</figcaption>
+        </figure>
+
+        <div class="panel">
+          <p class="eyebrow eyebrow--gold">No. 03 · Prove</p>
+          <h1 class="pw-title display" id="pw-title">Paperweight</h1>
+          <p class="pw-ref">Winston's glass paperweight held a tiny world the Party could not touch. This one holds your key.</p>
+
+          <label class="field-label" for="key">Paste a key or address</label>
+          <textarea class="field" id="key" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="bc1q…, npub1…, a PGP fingerprint, an SSH key…"></textarea>
+          <div class="field-tools">
+            <button class="tool-btn" id="paste" type="button">Paste</button>
+            <button class="tool-btn" id="example" type="button">Try an example</button>
+            <button class="tool-btn" id="clear" type="button" hidden>Clear</button>
+          </div>
+
+          <div class="danger" id="danger" role="alert" hidden>
+            <p class="danger-title" id="danger-title">This looks like a secret.</p>
+            <p id="danger-text"></p>
+            <p class="danger-fine">Paperweight has not drawn it, saved it or sent it. Clear the box, and if this was real, treat the secret as seen.</p>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <div class="result-type">
+              <span class="pill" id="type"></span>
+              <span class="check" id="check"></span>
+            </div>
+            <p class="result-extra" id="extra" hidden></p>
+
+            <div class="name">
+              <p class="eyebrow">Its name</p>
+              <p class="name-text display" id="name" aria-live="polite"><span id="name1"></span><em id="name2"></em></p>
+            </div>
+
+            <p class="book-status" id="book-status" hidden></p>
+            <p class="mutate-note" id="mutate-note" hidden></p>
+
+            <div class="actions">
+              <button class="btn" id="save-key" type="button">Save to my keys</button>
+              <button class="btn btn--quiet" id="mutate" type="button">Change one character</button>
+              <button class="btn btn--quiet" id="card" type="button">Save as a card</button>
+            </div>
+
+            <form class="save-form" id="save-form" hidden>
+              <label class="field-label" for="label">Call it something only you would know</label>
+              <div class="save-row">
+                <input class="field field--line" id="label" type="text" maxlength="60" placeholder="Cold storage, Mum's wallet, Alice on Nostr" autocomplete="off">
+                <button class="btn" type="submit">Save</button>
+                <button class="tool-btn" id="save-cancel" type="button">Cancel</button>
+              </div>
+              <p class="fine">Kept in this browser on this device only. Never sent. You can erase it any time.</p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- What this is for -->
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--gold">What this is for</p>
+          <h2 class="h2" id="purpose-title">One wrong character <em>can cost everything.</em></h2>
+          <p class="lede">Keys and addresses are long strings of random characters. Nobody checks them properly. Thieves know it.</p>
+        </header>
+
+        <ol class="threats">
+          <li class="reveal">
+            <h3>Clipboard swaps</h3>
+            <p>Malware watches your clipboard. When you copy an address, it quietly pastes the thief's instead.</p>
+          </li>
+          <li class="reveal">
+            <h3>Look-alike addresses</h3>
+            <p>Scammers plant an address in your history that starts and ends with the same characters as a real one. Most people only check the ends.</p>
+          </li>
+          <li class="reveal">
+            <h3>Fake profiles</h3>
+            <p>A copied account posts a key one character different from the real person's. You would never spot it by reading.</p>
+          </li>
+        </ol>
+
+        <div class="habit reveal">
+          <h3 class="habit-title display">The fix is a habit. <em>Name your keys.</em></h3>
+          <p class="habit-lede">You cannot remember 42 random characters. You can remember "Amber Lantern, Seven Herons". Change one character anywhere in a key, and both the name and the paperweight change completely.</p>
+          <ol class="habit-steps">
+            <li><span>01</span><div><h4>Learn the name once</h4><p>When you set up an address you will use again, paste it here and save it with a label.</p></div></li>
+            <li><span>02</span><div><h4>Check every paste</h4><p>Before you send, paste the address here. If it does not say the name you know, stop.</p></div></li>
+            <li><span>03</span><div><h4>Confirm by voice</h4><p>With someone new, ask them to read out their key's name on a call. A thief would need to control both channels.</p></div></li>
+            <li><span>04</span><div><h4>Publish it</h4><p>Sharing a donation address? Say its name in your video or podcast. If someone hacks your site and swaps the address, the name will not match.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Hold them up to the light</p>
+          <h2 class="h2" id="compare-title">Same key, <em>or a swap?</em></h2>
+          <p class="lede">Paste the address you were given and the address you are about to use. Paperweight compares every character.</p>
+        </header>
+        <div class="compare-grid">
+          <div class="cmp reveal">
+            <label class="field-label" for="cmp-a">First key</label>
+            <textarea class="field" id="cmp-a" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <canvas class="cmp-canvas" id="cmp-a-canvas" aria-hidden="true"></canvas>
+            <p class="cmp-name" id="cmp-a-name"></p>
+          </div>
+          <div class="cmp reveal">
+            <label class="field-label" for="cmp-b">Second key</label>
+            <textarea class="field" id="cmp-b" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <canvas class="cmp-canvas" id="cmp-b-canvas" aria-hidden="true"></canvas>
+            <p class="cmp-name" id="cmp-b-name"></p>
+          </div>
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite" hidden>
+          <p class="verdict-title display" id="verdict-title"></p>
+          <p class="verdict-text" id="verdict-text"></p>
+          <p class="diff" id="diff" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- My keys -->
+    <section class="mine" id="mine" aria-labelledby="mine-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Your keys</p>
+          <h2 class="h2" id="mine-title">Keys you <em>know by heart.</em></h2>
+          <p class="lede">Save the keys you use often. Every time you paste one, Paperweight tells you whether it is one of yours, matched character for character.</p>
+        </header>
+        <ul class="book" id="book"></ul>
+        <p class="book-empty" id="book-empty">Nothing saved yet. Paste a key above and press Save to my keys.</p>
+        <p class="book-none" id="book-none" hidden>This browser is not letting the page keep anything, perhaps because it is a private window. Paperweight still works. It just cannot remember.</p>
+        <div class="book-tools" id="book-tools">
+          <button class="tool-btn" id="export" type="button">Export</button>
+          <label class="tool-btn" for="import">Import<input class="visually-hidden" id="import" type="file" accept="application/json,.json"></label>
+          <button class="tool-btn tool-btn--danger" id="erase" type="button">Erase everything</button>
+        </div>
+        <p class="fine">Stored in this browser on this device, and nowhere else. It holds public keys and your labels, nothing secret. Anyone using this device could read it.</p>
+      </div>
+    </section>
+
+    <!-- Honest limits -->
+    <section class="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">What it cannot do</p>
+          <h2 class="h2" id="limits-title">Honest <em>limits.</em></h2>
+        </header>
+        <ul class="limit-list">
+          <li class="reveal"><h3>The name is short on purpose.</h3><p>It carries about 25 bits, so it is easy to say and remember. That catches swaps, look-alikes and typos. A well-funded attacker could grind out a key with the same name. Your saved keys are matched on every character, which no attacker can fake.</p></li>
+          <li class="reveal"><h3>It cannot see your clipboard being swapped.</h3><p>If malware changes what you paste, Paperweight shows the thief's key. That is the point: it will not have your name. The habit is what protects you.</p></li>
+          <li class="reveal"><h3>A hardware wallet is still the gold standard.</h3><p>If you have one, check the address on its own screen before you approve. Paperweight is a second pair of eyes, and the first pair for everyone else.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="check-panel reveal">
+          <div class="check-head">
+            <p class="eyebrow eyebrow--gold">Check it yourself</p>
+            <h2 class="check-title display" id="proof-title">This page sent <span id="proof-big">nothing</span>.</h2>
+          </div>
+          <ol class="check-steps">
+            <li><h3>Pull the plug.</h3><p>Turn on airplane mode and paste a key. It still works. Keys are read on your device.</p></li>
+            <li><h3>Watch the network.</h3><p>Open developer tools and the Network tab. Paste anything. Nothing goes out.</p></li>
+            <li><h3>Read the lock on the door.</h3><p>This page is forbidden from connecting anywhere: <code>connect-src 'none'</code>. Here is its full policy:</p></li>
+          </ol>
+          <pre class="csp" id="csp" tabindex="0" aria-label="This page's Content Security Policy"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        <span>Golden Country</span>
+      </div>
+      <p class="foot-tag">#DownWithBigBrother</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/#toolbox">All tools</a>
+        <a href="/telescreen/">Telescreen</a>
+        <a href="/why/">Why Golden Country</a>
+      </nav>
+      <p class="foot-fine">Paperweight reads keys on your device. It never asks for, draws or stores anything secret.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Chocolate Ration · Golden Country</title>
+  <meta name="description" content="A short course in money and who controls it. Fiat, gold, central bank digital currencies, and the case for Bitcoin. Five rooms, ten minutes.">
+  <meta name="theme-color" content="#0c0f10">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golden Country">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/shared/icons/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+  <link rel="preload" href="/shared/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/chocolate-ration/ration.css">
+  <script src="/shared/gc.js"></script>
+  <script src="/chocolate-ration/data.js" defer></script>
+  <script src="/chocolate-ration/field.js" defer></script>
+  <script src="/chocolate-ration/app.js" defer></script>
+</head>
+<body class="cr" data-room="hero">
+  <a class="skip" href="#main">Skip to Chocolate Ration</a>
+
+  <!-- The watching eye, and later the network. Pure decoration. -->
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Site">
+    <div class="wrap">
+      <a class="brand" href="/#toolbox">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        Golden Country
+      </a>
+      <button class="chip" id="proof" type="button" aria-describedby="proof-tip">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span><span id="proof-count">0</span> sent</span>
+      </button>
+      <span class="visually-hidden" id="proof-tip">Requests from this page to other servers, counted live by your browser.</span>
+    </div>
+  </nav>
+
+  <!-- The chapter rail -->
+  <nav class="rail" id="rail" aria-label="Rooms">
+    <span class="rail-track" aria-hidden="true"><span class="rail-fill" id="rail-fill"></span></span>
+    <ol>
+      <li><a href="#plenty" data-for="plenty"><span class="rail-no">I</span><span class="rail-name">Ministry of Plenty</span></a></li>
+      <li><a href="#coral" data-for="coral"><span class="rail-no">II</span><span class="rail-name">The Coral</span></a></li>
+      <li><a href="#unperson" data-for="unperson"><span class="rail-no">III</span><span class="rail-name">Unperson</span></a></li>
+      <li><a href="#twoplustwo" data-for="twoplustwo"><span class="rail-no">IV</span><span class="rail-name">Two Plus Two</span></a></li>
+      <li><a href="#keys" data-for="keys"><span class="rail-no">V</span><span class="rail-name">The Number</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===================== Opening ===================== -->
+    <header class="hero" data-room="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow eyebrow--gold">No. 05 · Learn</p>
+        <h1 class="hero-title display">Chocolate<br>Ration</h1>
+        <p class="hero-ref">The Party cut the ration, then thanked Big Brother for raising it.</p>
+        <p class="hero-lede">A short course in money and who controls it. Five rooms. Ten minutes.</p>
+        <p class="cue" aria-hidden="true"><span>Scroll</span></p>
+      </div>
+    </header>
+
+    <!-- The scene from the book, told with a bar of chocolate -->
+    <section class="ration" id="ration" data-room="hero" aria-label="The chocolate ration">
+      <div class="ration-stage">
+        <div class="ration-copy">
+          <p class="ration-day ministry" id="ration-day">Monday</p>
+          <p class="ration-grams display"><span id="grams">30</span><small>grammes</small></p>
+        </div>
+        <div class="choc" id="choc" aria-hidden="true"></div>
+        <div class="stamp" id="stamp" aria-hidden="true">
+          <span>Ministry of Plenty</span>
+          <strong>Ration raised<br>to 20 grammes</strong>
+          <span>Thank you, Big Brother</span>
+        </div>
+        <ol class="ration-lines" id="ration-lines">
+          <li class="is-on">In <em>1984</em>, the chocolate ration is thirty grammes a week.</li>
+          <li>The Ministry quietly cuts it to twenty.</li>
+          <li>The next day it announces the ration has been <em>raised</em> to twenty. Crowds cheer.</li>
+          <li class="ration-moral">You got less. You were told it was more. <strong>That is inflation.</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== I. Fiat ===================== -->
+    <section class="room room--ministry" id="plenty" data-room="plenty" aria-labelledby="plenty-title">
+      <div class="wrap">
+        <header class="room-head reveal">
+          <span class="room-no" aria-hidden="true">I</span>
+          <p class="eyebrow">Room I · Fiat money</p>
+          <h2 class="room-title display" id="plenty-title">Ministry of <em>Plenty</em></h2>
+          <p class="room-ref">In 1984, the Ministry of Plenty ran the economy. It announced record plenty while the shelves emptied.</p>
+        </header>
+
+        <div class="prose room-prose reveal">
+          <p><em>Fiat</em> is Latin for “let it be done”. Fiat money is money because the state says so. Nothing stands behind it but a promise.</p>
+          <p>The promise has a cost. When more money is made, each pound buys a little less. You never see the cut. You see prices rise, and you are told that is normal.</p>
+        </div>
+
+        <ol class="timeline" aria-label="How money lost its anchor">
+          <li class="reveal">
+            <span class="tl-year display">1931</span>
+            <p>Britain leaves the gold standard. A pound stops being a fixed weight of gold.</p>
+          </li>
+          <li class="reveal">
+            <span class="tl-year display">1944</span>
+            <p>Bretton Woods. The world pegs its money to the dollar, and the dollar to gold at $35 an ounce.</p>
+          </li>
+          <li class="reveal">
+            <span class="tl-year display">1971</span>
+            <p>On 15 August, the US stops swapping dollars for gold. From here on, every major currency is fiat.</p>
+          </li>
+        </ol>
+
+        <!-- The ration machine -->
+        <div class="machine reveal" id="machine">
+          <div class="machine-head">
+            <p class="eyebrow">The ration machine</p>
+            <h3 class="machine-title display">Your thirty grammes, <em>measured in pounds.</em></h3>
+            <p>A 1971 ration costs £100. Drag through the years and watch what that money still buys.</p>
+          </div>
+          <div class="machine-bar" id="machine-bar" aria-hidden="true"></div>
+          <div class="machine-read" aria-live="polite">
+            <div>
+              <p class="eyebrow">In <span id="m-year">2026</span>, the same shopping costs</p>
+              <p class="machine-big display" id="m-cost">£1,835</p>
+            </div>
+            <div>
+              <p class="eyebrow">£100 now buys a ration of</p>
+              <p class="machine-big display" id="m-grams">1.6g</p>
+            </div>
+          </div>
+          <label class="visually-hidden" for="m-range">Year</label>
+          <input class="range" id="m-range" type="range" min="1971" max="2026" step="1" value="2026">
+          <div class="range-ends" aria-hidden="true"><span>1971</span><span>2026</span></div>
+        </div>
+
+        <!-- Gold as the yardstick -->
+        <div class="yardstick">
+          <div class="ys-cell reveal">
+            <p class="eyebrow">An ounce of gold, 1971</p>
+            <p class="ys-num display">£17</p>
+          </div>
+          <div class="ys-arrow reveal" aria-hidden="true"></div>
+          <div class="ys-cell reveal">
+            <p class="eyebrow">An ounce of gold, <span id="gold-now-label">November 2026</span></p>
+            <p class="ys-num display">£2,900</p>
+          </div>
+          <p class="ys-note reveal">Gold did not get rarer. The pound got weaker. Measured in gold, it has lost <strong>over 99%</strong> since 1971.</p>
+        </div>
+
+        <blockquote class="pull reveal"><p>Nobody voted for the cut. It arrived anyway, <em>a little every year.</em></p></blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== II. Gold ===================== -->
+    <section class="room room--coral" id="coral" data-room="coral" aria-labelledby="coral-title">
+      <div class="wrap">
+        <header class="room-head reveal">
+          <span class="room-no" aria-hidden="true">II</span>
+          <p class="eyebrow eyebrow--gold">Room II · Gold</p>
+          <h2 class="room-title display" id="coral-title">The <em>Coral</em></h2>
+          <p class="room-ref">Inside Winston's glass paperweight sat a piece of coral. Old, beautiful, and out of the Party's reach.</p>
+        </header>
+
+        <figure class="ingot reveal" aria-hidden="true">
+          <svg viewBox="0 0 600 300" class="ingot-svg">
+            <defs>
+              <linearGradient id="ig-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6dc9c"/>
+                <stop offset="0.5" stop-color="#d4ab5f"/>
+                <stop offset="1" stop-color="#9c7330"/>
+              </linearGradient>
+              <linearGradient id="ig-front" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c99a4b"/>
+                <stop offset="1" stop-color="#6e4f1f"/>
+              </linearGradient>
+              <linearGradient id="ig-shine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <clipPath id="ig-clip"><path d="M150 90 L450 90 L500 200 L100 200 Z"/></clipPath>
+              <radialGradient id="ig-pool" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#d4ab5f" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#d4ab5f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="300" cy="250" rx="260" ry="34" fill="url(#ig-pool)"/>
+            <path d="M100 200 L500 200 L500 232 L100 232 Z" fill="url(#ig-front)"/>
+            <path d="M150 90 L450 90 L500 200 L100 200 Z" fill="url(#ig-top)"/>
+            <g clip-path="url(#ig-clip)"><rect class="ingot-shine" x="-200" y="60" width="160" height="180" fill="url(#ig-shine)" transform="skewX(-20)"/></g>
+            <text x="300" y="140" text-anchor="middle" class="ingot-mark">FINE GOLD</text>
+            <text x="300" y="166" text-anchor="middle" class="ingot-mark ingot-mark--small">999.9 · 1 KG</text>
+          </svg>
+        </figure>
+
+        <div class="prose room-prose reveal">
+          <p>For five thousand years, people kept choosing gold. Nobody ordered them to. It simply worked better than anything else.</p>
+        </div>
+
+        <ul class="virtues">
+          <li class="reveal"><h3>Scarce</h3><p>All the gold ever mined would fit in a cube about 22 metres a side. New supply comes slowly, from the ground.</p></li>
+          <li class="reveal"><h3>Durable</h3><p>It does not rust or rot. Roman coins still shine.</p></li>
+          <li class="reveal"><h3>Unprintable</h3><p>No government can make more of it by decree. That is the whole point.</p></li>
+        </ul>
+
+        <div class="weak reveal">
+          <p class="eyebrow">But gold is heavy</p>
+          <ul class="weak-list">
+            <li><h3>It cannot travel down a wire.</h3><p>You cannot email an ounce. To pay someone far away, you need a middleman.</p></li>
+            <li><h3>It needs a vault.</h3><p>And a vault needs a keeper. Most gold owners hold a promise from a keeper, not the metal.</p></li>
+            <li><h3>It can be seized.</h3><p>On 5 April 1933, US Executive Order 6102 told Americans to hand in their gold at $20.67 an ounce. The next year, the official price was reset to $35.</p></li>
+          </ul>
+        </div>
+
+        <blockquote class="pull pull--gold reveal"><p>Gold kept its value. <em>It could not keep its owner free.</em></p></blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== III. CBDC ===================== -->
+    <section class="room room--unperson" id="unperson" data-room="unperson" aria-labelledby="unperson-title">
+      <div class="wrap">
+        <header class="room-head reveal">
+          <span class="room-no" aria-hidden="true">III</span>
+          <p class="eyebrow">Room III · Central bank digital currency</p>
+          <h2 class="room-title display" id="unperson-title"><em>Unperson</em></h2>
+          <p class="room-ref">In 1984, an unperson was erased. No record, no name, no past. Only the Party's ledger decided who existed.</p>
+        </header>
+
+        <div class="prose room-prose reveal">
+          <p>A central bank digital currency, or CBDC, is state money in digital form, issued by the central bank itself. Not a balance at your bank. A line in the state's own ledger.</p>
+          <p>Cash cannot see where it goes. Code can. And code can carry rules about <strong>when, where and on what</strong> money may be spent.</p>
+        </div>
+
+        <ol class="powers">
+          <li class="reveal">
+            <span class="power-tag ministry">Expiry and place</span>
+            <h3>Money with a use-by date.</h3>
+            <p>In China's trials in 2020 and 2021, digital yuan given to Shenzhen residents could only be spent in set shops, in a set district, inside a set window. Unspent money was taken back.</p>
+          </li>
+          <li class="reveal">
+            <span class="power-tag ministry">Limits</span>
+            <h3>A cap on what you may hold.</h3>
+            <p>The Bank of England has worked on a starting limit of £10,000 to £20,000 per person. The digital euro draft also carries a holding ceiling.</p>
+          </li>
+          <li class="reveal">
+            <span class="power-tag ministry">Control</span>
+            <h3>In their own words.</h3>
+            <p>In 2020 the head of the Bank for International Settlements said a CBDC would give the central bank “absolute control” over the rules for its use, and the technology to enforce them.</p>
+          </li>
+        </ol>
+
+        <!-- The wallet demonstration -->
+        <div class="wallet-wrap reveal">
+          <div class="wallet-intro">
+            <p class="eyebrow">Try it</p>
+            <h3 class="machine-title display">A wallet that <em>answers back.</em></h3>
+            <p>Tap something to buy. Every payment is checked against rules you never saw.</p>
+            <p class="wallet-note">A demonstration. No live system runs these rules today. Each is a setting programmable state money makes possible. Only law stands in the way.</p>
+          </div>
+          <div class="phone" id="phone">
+            <div class="phone-top">
+              <span class="ministry">Digital pound</span>
+              <span class="phone-demo">Demo</span>
+            </div>
+            <p class="phone-label">Balance</p>
+            <p class="phone-bal display" id="w-bal">£64.20</p>
+            <p class="phone-exp" id="w-exp">£20.00 of this expires in 9 days</p>
+            <div class="phone-cap" aria-hidden="true"><span id="w-cap"></span></div>
+            <p class="phone-cap-label">Most you may hold: £20,000</p>
+            <ul class="phone-items" id="w-items"></ul>
+            <div class="phone-verdict" id="w-verdict" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Where things stand. Fair and plain. -->
+        <div class="stand">
+          <p class="eyebrow reveal">Where things stand</p>
+          <dl class="stand-list">
+            <div class="reveal"><dt>Britain</dt><dd>No digital pound exists. The Bank of England and the Treasury say they will decide by the end of 2026, and any launch would need an Act of Parliament. They promise privacy, and say neither they nor the government could control how you spend.</dd></div>
+            <div class="reveal"><dt>Europe</dt><dd>In July 2026 the European Parliament backed its position on the digital euro, opening final talks. The ECB is aiming for 2029.</dd></div>
+            <div class="reveal"><dt>The world</dt><dd>More than 130 countries are exploring one. China's digital yuan is by far the largest trial.</dd></div>
+          </dl>
+        </div>
+
+        <blockquote class="pull pull--cold reveal"><p>Promises are made by people in office. <em>Architecture outlasts them.</em></p></blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== IV. Bitcoin ===================== -->
+    <section class="room room--gold" id="twoplustwo" data-room="twoplustwo" aria-labelledby="two-title">
+      <div class="wrap">
+        <header class="room-head reveal">
+          <span class="room-no" aria-hidden="true">IV</span>
+          <p class="eyebrow eyebrow--gold">Room IV · Bitcoin</p>
+          <h2 class="room-title display" id="two-title">Two Plus <em>Two</em></h2>
+          <p class="room-ref">Winston wrote that freedom is the freedom to say two plus two make four. Bitcoin is money built on sums nobody can rewrite.</p>
+        </header>
+
+        <div class="genesis reveal">
+          <p class="genesis-date ministry">3 January 2009 · Block 0</p>
+          <p class="genesis-paper display">“Chancellor on brink of second bailout for banks”</p>
+          <p class="genesis-cap">An anonymous programmer called Satoshi Nakamoto started a new money, and wrote that morning's <em>Times</em> headline into its very first block.</p>
+        </div>
+
+        <ol class="plain">
+          <li class="reveal"><span class="plain-no">01</span><h3>No issuer.</h3><p>No company, no country, no chief executive. The rules run on thousands of computers that anyone can join.</p></li>
+          <li class="reveal"><span class="plain-no">02</span><h3>A fixed supply.</h3><p>There will only ever be 21 million. New coins arrive on a public schedule that halves about every four years.</p></li>
+          <li class="reveal"><span class="plain-no">03</span><h3>Check, don't trust.</h3><p>Anyone can run the rules on an ordinary computer and audit every coin ever made. Try that with the pound.</p></li>
+          <li class="reveal"><span class="plain-no">04</span><h3>Yours, if you hold the keys.</h3><p>No vault and no keeper. It travels down a wire in minutes, to anyone, without permission.</p></li>
+        </ol>
+
+        <!-- The supply curve -->
+        <div class="supply reveal" id="supply">
+          <div class="supply-head">
+            <p class="eyebrow eyebrow--gold">The schedule, written in 2009</p>
+            <h3 class="machine-title display">The ration that <em>cannot be cut.</em></h3>
+          </div>
+          <svg class="supply-svg" id="supply-svg" viewBox="0 0 800 340" role="img" aria-labelledby="supply-desc">
+            <desc id="supply-desc">Bitcoin's supply rises steeply from 2009, then flattens with each halving, approaching 21 million around 2140.</desc>
+          </svg>
+          <dl class="supply-stats">
+            <div><dt>Mined so far</dt><dd class="display" id="s-mined">20.11M</dd></div>
+            <div><dt>Left to mine</dt><dd class="display" id="s-left">0.89M</dd></div>
+            <div><dt>Next halving</dt><dd class="display" id="s-halving">2028</dd></div>
+            <div><dt>Last coin</dt><dd class="display">c. 2140</dd></div>
+          </dl>
+          <p class="supply-note">Estimated on your device from the block schedule. Nothing was fetched.</p>
+        </div>
+
+        <!-- Side by side -->
+        <div class="compare reveal">
+          <table>
+            <caption class="eyebrow eyebrow--gold">Three kinds of money</caption>
+            <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Fiat</th><th scope="col">Gold</th><th scope="col">Bitcoin</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Who can make more?</th><td>The central bank, at will</td><td>Miners, slowly</td><td class="win">Nobody. Fixed at 21 million</td></tr>
+              <tr><th scope="row">Can you send it across the world?</th><td>Yes, with permission</td><td>Not easily</td><td class="win">Yes, in minutes, no permission</td></tr>
+              <tr><th scope="row">Can you check the supply yourself?</th><td>No</td><td>No</td><td class="win">Yes, on any laptop</td></tr>
+              <tr><th scope="row">Who holds it?</th><td>Your bank</td><td>A vault, or your floorboards</td><td class="win">You, if you hold the keys</td></tr>
+              <tr><th scope="row">Can it be frozen?</th><td>Yes</td><td>If they find it</td><td class="win">Not without your keys</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="limits reveal">
+          <p class="eyebrow">Honest limits</p>
+          <ul>
+            <li><strong>The price swings hard.</strong> It has halved more than once, and may again.</li>
+            <li><strong>There is no helpline.</strong> Lose your keys and the coins are gone for good.</li>
+            <li><strong>It is public, not anonymous.</strong> Every payment sits on an open ledger. Addresses are not names, but they can be traced.</li>
+            <li><strong>Keepers creep back.</strong> Most people buy through firms that hold the keys for them. Then it behaves like a bank balance.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== V. The number ===================== -->
+    <section class="room room--keys" id="keys" data-room="keys" aria-labelledby="keys-title">
+      <div class="wrap">
+        <header class="room-head reveal">
+          <span class="room-no" aria-hidden="true">V</span>
+          <p class="eyebrow eyebrow--gold">Room V · Why it holds</p>
+          <h2 class="room-title display" id="keys-title">2<sup>256</sup></h2>
+          <p class="room-ref">There is no vault, only a number. This is how big the number is.</p>
+        </header>
+
+        <div class="prose room-prose reveal">
+          <p>Bitcoin does not lock your coins away. It <strong>signs</strong>. Your key is a secret number, picked at random from about 2<sup>256</sup> possibilities. Whoever knows it can spend. Nobody can work it out from your address, and nobody can guess it.</p>
+        </div>
+
+        <p class="bignum reveal" id="bignum" aria-label="Two to the power of 256 is about 1.16 times ten to the power of 77">115,792,089,237,316,195,423,570,985,008,687,907,853,269,984,665,640,564,039,457,584,007,913,129,639,936</p>
+
+        <div class="ladder reveal" id="ladder">
+          <p class="eyebrow eyebrow--gold">For scale · powers of ten, rough estimates</p>
+          <ol id="ladder-list"></ol>
+        </div>
+
+        <!-- Draw a key -->
+        <div class="draw reveal">
+          <div class="draw-head">
+            <p class="eyebrow eyebrow--gold">Try it</p>
+            <h3 class="machine-title display">Draw a key from <em>the pile.</em></h3>
+            <p>Your device picks a 256-bit number using its own randomness. Nothing leaves this page.</p>
+          </div>
+          <div class="keygrid" id="keygrid" aria-live="polite" aria-atomic="true"></div>
+          <button class="btn" id="draw" type="button">Draw a key</button>
+          <p class="draw-odds" id="draw-odds">If all eight billion people on Earth each checked a billion keys a second, finding this one would take around 10<sup>50</sup> years. The universe is about 14 billion years old.</p>
+          <p class="draw-warn">For learning only. To hold real bitcoin, use proper wallet software.</p>
+          <p class="draw-tech">A technical note for the curious: the curve Bitcoin uses gives about 128 bits of real security, not 256. That is still far beyond every computer on Earth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Close ===================== -->
+    <section class="room room--close" data-room="close" aria-labelledby="close-title">
+      <div class="wrap">
+        <blockquote class="finale reveal">
+          <p class="display">Freedom is the freedom to say that two plus two make four.</p>
+          <footer class="eyebrow eyebrow--gold">George Orwell · Nineteen Eighty-Four</footer>
+        </blockquote>
+
+        <header class="room-head room-head--small reveal">
+          <p class="eyebrow eyebrow--gold">What you can do</p>
+          <h2 class="h2" id="close-title">Hold your own <em>ration.</em></h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><h3>Learn self-custody.</h3><p>Hold your own keys in wallet software you control. Practise with a small amount first.</p></li>
+          <li class="reveal"><h3>Check before you send.</h3><p>Addresses get swapped by malware and mistyped by people. <a class="text-link" href="/paperweight/">Paperweight</a> shows any address as a picture and a name you can say aloud.</p></li>
+          <li class="reveal"><h3>Guard your recovery words.</h3><p>Write them on paper, never in a chat. To pass them to family, seal them in <a class="text-link" href="/memory-hole/">Memory Hole</a>.</p></li>
+          <li class="reveal"><h3>Run a node, one day.</h3><p>A small computer at home that checks every rule for itself. Then you trust nobody's word, including ours.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <details class="sources-box">
+          <summary><span class="eyebrow eyebrow--gold" id="sources-title">Sources</span><span class="sources-hint">Every figure on this page, and where it comes from</span></summary>
+          <ul>
+            <li>Price of £100 from 1971, by year: ONS composite price index, via in2013dollars.com/uk/inflation/1971</li>
+            <li>15 August 1971, end of dollar convertibility: LBMA, “15 August 1971 and the London gold market”</li>
+            <li>Gold in 1971, about $41 an ounce on average: metalcharts.org, 1971 gold price history</li>
+            <li>Gold in pounds, November 2026: meltvalue.com/uk/gold-price</li>
+            <li>Shenzhen digital yuan trials, district-only spending and ten-day windows: Shenzhen Government Online (October 2020); CoinDesk (January 2021)</li>
+            <li>Digital pound holding limit of £10,000 to £20,000: UK Finance, “Digital pound 2026: questions still need answers”</li>
+            <li>“Absolute control”: Agustín Carstens, BIS General Manager, IMF panel on cross-border payments, October 2020</li>
+            <li>Digital pound status and privacy commitments: Bank of England, bankofengland.co.uk/the-digital-pound; decision by end of 2026: HM Treasury, via PublicTechnology, October 2026</li>
+            <li>Digital euro vote, 416 to 169 on 9 July 2026, ECB aiming for 2029: European Parliament, via Sumsub and WAM</li>
+            <li>Countries exploring a CBDC: Atlantic Council CBDC Tracker, 2026</li>
+            <li>Bitcoin supply and block height: The Block (20 million mined, March 2026); CoinStats (block 975,752, 14 November 2026)</li>
+            <li>Executive Order 6102, 5 April 1933, and the Gold Reserve Act of 1934: US Federal Register and public record</li>
+            <li>All gold ever mined, a cube of about 22 metres: World Gold Council above-ground stocks</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="check-panel reveal">
+          <div class="check-head">
+            <p class="eyebrow eyebrow--gold">Check it yourself</p>
+            <h2 class="check-title display" id="proof-title">This page sent <span id="proof-big">nothing</span>.</h2>
+          </div>
+          <ol class="check-steps">
+            <li><h3>Pull the plug.</h3><p>Turn on airplane mode and reload. Every number and animation still works. The data lives inside the page.</p></li>
+            <li><h3>Watch the counter.</h3><p>The chip at the top counts every request to another server, live. It should stay at zero.</p></li>
+            <li><h3>Read the lock on the door.</h3><p>This page is forbidden from connecting anywhere: <code>connect-src 'none'</code>. Here is its full policy:</p></li>
+          </ol>
+          <pre class="csp" id="csp" tabindex="0" aria-label="This page's Content Security Policy"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        <span>Golden Country</span>
+      </div>
+      <p class="foot-tag">#DownWithBigBrother</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/#toolbox">All tools</a>
+        <a href="/paperweight/">Paperweight</a>
+        <a href="/why/">Why Golden Country</a>
+      </nav>
+      <p class="foot-fine">Chocolate Ration is a lesson, not advice. It runs entirely on your device and sends nothing.</p>
+    </div>
+  </footer>
+</body>
+</html>

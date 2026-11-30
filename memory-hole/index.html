@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Memory Hole · Golden Country</title>
+  <meta name="description" content="Seal a message or file on your device. Whatever carries it only ever holds gibberish. Only the passphrase opens it.">
+  <meta name="theme-color" content="#0a0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golden Country">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/shared/icons/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+  <link rel="preload" href="/shared/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/memory-hole/hole.css">
+  <script src="/shared/gc.js"></script>
+  <script src="/shared/words.js" defer></script>
+  <script src="/memory-hole/seal.js" defer></script>
+  <script src="/memory-hole/app.js" defer></script>
+</head>
+<body class="mh">
+  <a class="skip" href="#main">Skip to Memory Hole</a>
+
+  <nav class="site-nav" aria-label="Site">
+    <div class="wrap">
+      <a class="brand" href="/#toolbox">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        Golden Country
+      </a>
+      <button class="chip" id="proof" type="button" aria-describedby="proof-tip">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span><span id="proof-count">0</span> sent</span>
+      </button>
+      <span class="visually-hidden" id="proof-tip">Requests from this page to other servers, counted live by your browser.</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="stage">
+      <div class="wrap">
+
+        <header class="mh-head">
+          <p class="eyebrow eyebrow--gold">No. 04 · Speak</p>
+          <h1 class="mh-title display">Memory Hole</h1>
+          <p class="mh-ref">The Party dropped inconvenient truths down the memory hole. Here, only you decide what disappears.</p>
+        </header>
+
+        <!-- The slot in the wall. Paper goes in, envelopes come out. -->
+        <div class="slot" aria-hidden="true"><span></span></div>
+
+        <p class="unsupported" id="unsupported" hidden>Sealing needs your browser's built-in cryptography, which only runs on a secure connection. Open this page over https, or on localhost.</p>
+
+        <!-- ========== Sealing ========== -->
+        <div class="desk" id="desk">
+          <div class="tabs" role="tablist" aria-label="What to seal">
+            <button class="tab" role="tab" id="tab-text" aria-selected="true" aria-controls="pane-text" type="button">A message</button>
+            <button class="tab" role="tab" id="tab-file" aria-selected="false" aria-controls="pane-file" type="button">A file</button>
+            <button class="tab" role="tab" id="tab-open" aria-selected="false" aria-controls="pane-open" type="button">Open a .hole file</button>
+          </div>
+
+          <div class="sheet-wrap" id="sheet-wrap">
+            <div class="pane" id="pane-text" role="tabpanel" aria-labelledby="tab-text">
+              <div class="paper" id="paper">
+                <label class="visually-hidden" for="message">Your message</label>
+                <textarea id="message" class="paper-text" rows="9" maxlength="2000" spellcheck="true" placeholder="Write what should not sit in a chat history forever. A password, a recovery code, an account number, something personal."></textarea>
+                <p class="paper-count"><span id="count">0</span> / 2,000</p>
+              </div>
+            </div>
+
+            <div class="pane" id="pane-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+              <label class="drop" id="drop-file" for="file">
+                <input class="visually-hidden" id="file" type="file">
+                <span class="drop-icon" aria-hidden="true"></span>
+                <span class="drop-title" id="file-title">Drop a file here, or choose one</span>
+                <span class="drop-sub" id="file-sub">A passport scan, a contract, a photo. Up to 50 MB. It never leaves this device.</span>
+              </label>
+            </div>
+
+            <div class="pane" id="pane-open" role="tabpanel" aria-labelledby="tab-open" hidden>
+              <label class="drop" id="drop-open" for="open-file">
+                <input class="visually-hidden" id="open-file" type="file" accept=".hole,application/octet-stream">
+                <span class="drop-icon drop-icon--seal" aria-hidden="true"></span>
+                <span class="drop-title">Drop a .hole file here, or choose one</span>
+                <span class="drop-sub">Someone sent you a sealed file. You will need the passphrase they gave you.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pass" id="pass-box">
+            <div class="pass-head">
+              <p class="eyebrow">The passphrase</p>
+              <div class="pass-tools">
+                <button class="tool-btn" id="pass-new" type="button">New words</button>
+                <button class="tool-btn" id="pass-own" type="button">Use my own</button>
+              </div>
+            </div>
+            <p class="pass-words display" id="pass-words" aria-live="polite"></p>
+            <div class="pass-own" id="pass-own-box" hidden>
+              <label class="visually-hidden" for="pass-input">Your own passphrase</label>
+              <input class="field" id="pass-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a passphrase">
+              <p class="pass-meter" id="pass-meter"></p>
+            </div>
+            <p class="pass-note">Capitals and extra spaces do not matter, so it is easy to read out on a call.</p>
+          </div>
+
+          <button class="seal-btn" id="seal" type="button" disabled>
+            <span class="seal-btn-wax" aria-hidden="true"></span>
+            <span id="seal-label">Seal it</span>
+          </button>
+        </div>
+
+        <!-- ========== Sealed ========== -->
+        <div class="sealed" id="sealed" hidden aria-live="polite">
+          <div class="envelope" id="envelope">
+            <div class="env-flap" aria-hidden="true"></div>
+            <div class="wax" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="32" r="18"/><path d="M14 36 H50 M24 36 A8 8 0 0 1 40 36 M19 41 H45 M24 45 H40"/></svg>
+            </div>
+            <p class="env-to">Sealed in Golden Country</p>
+          </div>
+          <p class="seal-name-label eyebrow">The seal reads</p>
+          <p class="seal-name display" id="seal-name"></p>
+
+          <div class="handover">
+            <div class="hand-step">
+              <span class="hand-no">01</span>
+              <div>
+                <h2 id="send-title">Send the link</h2>
+                <p id="send-text">By message, email, anything. It holds only sealed gibberish.</p>
+                <div class="link-row" id="link-row">
+                  <input class="field field--mono" id="link" type="text" readonly aria-label="The sealed link">
+                  <button class="btn" id="copy" type="button">Copy link</button>
+                  <button class="btn btn--quiet" id="share" type="button" hidden>Share</button>
+                </div>
+                <div class="link-row" id="file-row" hidden>
+                  <a class="btn" id="save-hole" href="#" download="sealed.hole">Save the sealed file</a>
+                </div>
+              </div>
+            </div>
+            <div class="hand-step">
+              <span class="hand-no">02</span>
+              <div>
+                <h2>Say the passphrase another way</h2>
+                <p>On a call, in person, or in a different app. <strong>Never in the same chat as the link.</strong> If both travel together, the seal protects nothing.</p>
+                <p class="hand-pass display" id="hand-pass"></p>
+              </div>
+            </div>
+            <div class="hand-step">
+              <span class="hand-no">03</span>
+              <div>
+                <h2>Tell them the seal</h2>
+                <p>"The seal should read <span id="seal-name-inline"></span>." Then they know it is your envelope, untouched.</p>
+              </div>
+            </div>
+          </div>
+          <button class="tool-btn" id="again" type="button">Seal something else</button>
+        </div>
+
+        <!-- ========== Opening ========== -->
+        <div class="receive" id="receive" hidden>
+          <div class="envelope envelope--closed" id="r-envelope">
+            <div class="env-flap" aria-hidden="true"></div>
+            <div class="wax" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="32" r="18"/><path d="M14 36 H50 M24 36 A8 8 0 0 1 40 36 M19 41 H45 M24 45 H40"/></svg>
+            </div>
+            <p class="env-to" id="r-kind">A sealed message</p>
+          </div>
+          <p class="seal-name-label eyebrow">The seal reads</p>
+          <p class="seal-name display" id="r-seal-name"></p>
+          <p class="r-note">If the sender told you a seal name, check it matches.</p>
+
+          <form class="r-form" id="r-form">
+            <label class="field-label" for="r-pass">Passphrase</label>
+            <div class="r-row">
+              <input class="field" id="r-pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The words they gave you">
+              <button class="btn" type="submit" id="r-open">Break the seal</button>
+            </div>
+            <p class="r-error" id="r-error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <!-- ========== Opened ========== -->
+        <div class="opened" id="opened" hidden>
+          <div class="paper paper--read" id="read-paper">
+            <div class="read-text" id="read-text" tabindex="0"></div>
+            <div class="read-file" id="read-file" hidden>
+              <p class="read-file-name" id="read-file-name"></p>
+              <p class="read-file-meta" id="read-file-meta"></p>
+              <a class="btn btn--ink" id="read-file-save" href="#" download>Save the file</a>
+            </div>
+          </div>
+          <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+          <div class="opened-tools" id="opened-tools">
+            <button class="tool-btn" id="copy-text" type="button">Copy text</button>
+            <button class="burn-btn" id="burn" type="button">Into the memory hole</button>
+          </div>
+        </div>
+
+        <div class="gone" id="gone" hidden>
+          <p class="gone-title display">Gone.</p>
+          <p>It is off your screen and out of this page's address. Your browser's history may still list the link, but it stays sealed without the passphrase. So does any copy in the chat that carried it.</p>
+          <a class="tool-btn" href="/memory-hole/">Seal something of your own</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- What this is for -->
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--gold">What this is for</p>
+          <h2 class="h2" id="purpose-title">Your chats remember <em>everything.</em></h2>
+          <p class="lede">Passwords, recovery codes and scanned documents sit in message histories and inboxes for years. Backed up to the cloud, scanned, and one hack away from strangers.</p>
+        </header>
+        <ol class="points">
+          <li class="reveal"><h3>Seal it here</h3><p>Your message or file is locked on this device with AES-256. Nothing is uploaded. There is no server to hold it.</p></li>
+          <li class="reveal"><h3>Send it anywhere</h3><p>WhatsApp, email, a DM, a USB stick. Whatever carries it, and whatever backs that up, only ever holds gibberish.</p></li>
+          <li class="reveal"><h3>Open it with words</h3><p>Only the passphrase opens it, and the passphrase travels a different way. Someone would need both to read it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Honest limits -->
+    <section class="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">What it cannot do</p>
+          <h2 class="h2" id="limits-title">Honest <em>limits.</em></h2>
+        </header>
+        <ul class="limit-list">
+          <li class="reveal"><h3>It cannot make a link forget.</h3><p>There is no server, so nothing can delete the sealed copy from the chat that carried it. What we promise instead: without the passphrase, it never opens. Not today, not in ten years.</p></li>
+          <li class="reveal"><h3>The passphrase is the whole lock.</h3><p>Send it in the same chat as the link and the seal is decoration. The generated words carry about 51 bits, and every guess costs 600,000 rounds of hashing. A short password of your own is far weaker.</p></li>
+          <li class="reveal"><h3>If you both use Signal, use Signal.</h3><p>Memory Hole is for when the other person will not or cannot. And no tool can protect a message on a device that is already compromised.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="check-panel reveal">
+          <div class="check-head">
+            <p class="eyebrow eyebrow--gold">Check it yourself</p>
+            <h2 class="check-title display" id="proof-title">This page sent <span id="proof-big">nothing</span>.</h2>
+          </div>
+          <ol class="check-steps">
+            <li><h3>Pull the plug.</h3><p>Turn on airplane mode, then seal and open something. It all works, because there is no server.</p></li>
+            <li><h3>Look at the link.</h3><p>The sealed part sits after the # sign. Browsers never send that part to any server, ours included.</p></li>
+            <li><h3>Read the lock on the door.</h3><p>This page is forbidden from connecting anywhere: <code>connect-src 'none'</code>. Here is its full policy:</p></li>
+          </ol>
+          <pre class="csp" id="csp" tabindex="0" aria-label="This page's Content Security Policy"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        <span>Golden Country</span>
+      </div>
+      <p class="foot-tag">#DownWithBigBrother</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/#toolbox">All tools</a>
+        <a href="/paperweight/">Paperweight</a>
+        <a href="/why/">Why Golden Country</a>
+      </nav>
+      <p class="foot-fine">Memory Hole seals and opens on your device. It has no server, so it has nothing to hand over.</p>
+    </div>
+  </footer>
+</body>
+</html>

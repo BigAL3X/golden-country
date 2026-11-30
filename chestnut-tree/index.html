@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Chestnut Tree · Golden Country</title>
+  <meta name="description" content="Play chess against the machine, learn strategy, and play friends by link. No account. Works offline.">
+  <meta name="theme-color" content="#0a0907">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golden Country">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/shared/icons/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/shared/icons/apple-touch-icon.png">
+  <link rel="preload" href="/shared/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/tokens.css">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/chestnut-tree/chestnut.css">
+  <script src="/shared/gc.js"></script>
+  <script type="module" src="/chestnut-tree/app.js"></script>
+</head>
+<body class="ct">
+  <a class="skip" href="#app">Skip to the board</a>
+
+  <nav class="site-nav" aria-label="Site">
+    <div class="wrap">
+      <a class="brand" href="/#toolbox">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        Golden Country
+      </a>
+      <button class="chip" id="proof" type="button" aria-describedby="proof-tip">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span><span id="proof-count">0</span> sent</span>
+      </button>
+      <span class="visually-hidden" id="proof-tip">Requests from this page to other servers, counted live by your browser.</span>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="stage">
+      <div class="wrap">
+
+        <header class="ct-head">
+          <p class="eyebrow eyebrow--gold">No. 01 · Play</p>
+          <h1 class="ct-title display">Chestnut Tree</h1>
+          <p class="ct-ref">In <cite>1984</cite>, Winston plays chess alone at the Chestnut Tree Café, a broken man. Here the board is yours, and gold moves first.</p>
+          <p class="ct-does">Play chess against the machine. Learn how strategy really works. Challenge a friend with a link. No account, and it works offline.</p>
+        </header>
+
+        <div class="ct-tabs" role="tablist" aria-label="Chestnut Tree">
+          <button class="ct-tab on" data-view="play" type="button">Play</button>
+          <button class="ct-tab" data-view="learn" type="button">Learn</button>
+          <button class="ct-tab" data-view="ledger" type="button">Ledger</button>
+          <button class="ct-tab" data-view="you" type="button">Keys</button>
+        </div>
+
+        <div class="app" id="app">
+          <!-- PLAY -->
+          <section class="view active" id="view-play" aria-label="Play">
+            <div id="setup" class="setup">
+              <div class="seg" id="modeSeg">
+                <button class="on" data-mode="ai" type="button">Machine</button>
+                <button data-mode="local" type="button">Two players</button>
+                <button data-mode="corr" type="button">By link</button>
+              </div>
+
+              <div id="setupAi">
+                <p class="label">Your opponent</p>
+                <div class="levels" id="levels"></div>
+                <p class="label">You play</p>
+                <div class="seg small" id="colorSeg">
+                  <button class="on" data-color="w" type="button">Gold</button>
+                  <button data-color="random" type="button">Random</button>
+                  <button data-color="b" type="button">Concrete</button>
+                </div>
+                <p class="note">Games against the machine are rated. Undo or a hint makes that game unrated.</p>
+              </div>
+
+              <div id="setupLocal" hidden>
+                <p class="note">Two people, one device. Pass it across the table. Nothing leaves this phone.</p>
+              </div>
+
+              <div id="setupCorr" hidden>
+                <p class="note">Play a friend over days, by message. The whole game travels inside the link you send. Make your move, send the link, wait for theirs. No server ever sees it.</p>
+                <label class="label" for="corrOpp">Their nickname (optional)</label>
+                <input id="corrOpp" class="input" maxlength="20" placeholder="e.g. Julia" autocomplete="off">
+                <div id="corrList"></div>
+              </div>
+
+              <button class="cbtn primary big" id="startBtn" type="button">Start game</button>
+              <button class="cbtn ghost" id="resumeBtn" type="button" hidden>Resume your game</button>
+            </div>
+
+            <div id="game" class="game" hidden>
+              <div class="player-bar" id="oppBar"></div>
+              <div class="board-wrap">
+                <div id="board"></div>
+                <div class="thinking" id="thinking" hidden><span></span><span></span><span></span> thinking</div>
+              </div>
+              <div class="player-bar" id="meBar"></div>
+              <div class="status" id="status" aria-live="polite"></div>
+              <div class="controls">
+                <button class="ctl" id="flipBtn" type="button"><span aria-hidden="true">&#8645;</span>Flip</button>
+                <button class="ctl" id="hintBtn" type="button"><span aria-hidden="true">&#10022;</span>Hint</button>
+                <button class="ctl" id="undoBtn" type="button"><span aria-hidden="true">&#8630;</span>Undo</button>
+                <button class="ctl" id="shareBtn" type="button" hidden><span aria-hidden="true">&#8599;</span>Send</button>
+                <button class="ctl" id="resignBtn" type="button"><span aria-hidden="true">&#9873;&#xFE0E;</span>Resign</button>
+                <button class="ctl" id="menuBtn" type="button"><span aria-hidden="true">+</span>New</button>
+              </div>
+              <div class="chain-head">
+                <span>The chain <b class="mono" id="heightChip">#0</b></span>
+                <button class="link" id="pgnBtn" type="button">Copy PGN</button>
+              </div>
+              <div class="chain" id="chain"></div>
+            </div>
+          </section>
+
+          <!-- LEARN -->
+          <section class="view" id="view-learn" aria-label="Learn">
+            <div id="learnIndex"></div>
+            <div id="lesson" hidden></div>
+          </section>
+
+          <!-- LEDGER -->
+          <section class="view" id="view-ledger" aria-label="Ledger">
+            <h2 class="ct-h1">The Ledger</h2>
+            <p class="note">A leaderboard with no accounts. You appear as a nickname and a key fingerprint. Results are signed by a key that never leaves your device, stamped with a small proof of work, and replayed move by move before they count.</p>
+            <div class="ledger-me" id="ledgerMe"></div>
+            <div id="ledgerList" class="ledger-list"><div class="empty">Loading the ledger&hellip;</div></div>
+            <button class="cbtn ghost" id="ledgerRefresh" type="button">Refresh</button>
+          </section>
+
+          <!-- KEYS -->
+          <section class="view" id="view-you" aria-label="Keys">
+            <div id="youPanel"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- What this is for -->
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow eyebrow--gold">What this is for</p>
+          <h2 class="h2" id="purpose-title">A sharper mind <em>is hard to rule.</em></h2>
+          <p class="lede">Chess trains the habits that matter everywhere: see the whole board, think a move ahead, ask what the other side wants. Chestnut Tree gives you a game, a teacher and a rival, without an account or an advert.</p>
+        </header>
+        <ol class="points">
+          <li class="reveal"><h3>Play anywhere</h3><p>On a train, in a tent, on airplane mode. Five opponents from Prole to O'Brien, all running on your device.</p></li>
+          <li class="reveal"><h3>Learn the why</h3><p>Fifteen short lessons. Each links a chess idea to the game theory under it and the real strategy it mirrors, from Schelling to Satoshi.</p></li>
+          <li class="reveal"><h3>Play a friend by link</h3><p>Send a move over Signal, WhatsApp or email. The game lives in the link. No server, no sign up, no record kept by us.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Honest limits -->
+    <section class="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">What it cannot do</p>
+          <h2 class="h2" id="limits-title">Honest <em>limits.</em></h2>
+        </header>
+        <ul class="limit-list">
+          <li class="reveal"><h3>O'Brien is strong, not a grandmaster.</h3><p>The ratings are estimates. Strong club players will beat the top level. That keeps it fun for everyone else.</p></li>
+          <li class="reveal"><h3>The Ledger cannot catch engines.</h3><p>It rejects forged and impossible results. It cannot know if you asked a stronger computer for your moves. No leaderboard can.</p></li>
+          <li class="reveal"><h3>The Ledger is the one thing that talks.</h3><p>It is off by default. If you broadcast a result, the host sees a request, like any website. Use Tor or a VPN if that matters to you.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="check-panel reveal">
+          <div class="check-head">
+            <p class="eyebrow eyebrow--gold">Check it yourself</p>
+            <h2 class="check-title display" id="proof-title">This page sent <span id="proof-big">nothing elsewhere</span>.</h2>
+          </div>
+          <ol class="check-steps">
+            <li><h3>Pull the plug.</h3><p>Switch on airplane mode and play the machine or a lesson. It all works, because the engine runs on your device.</p></li>
+            <li><h3>Look at a link game.</h3><p>The moves sit after the # sign. Browsers never send that part to any server, ours included.</p></li>
+            <li><h3>Know what talks, and when.</h3><p>Only the Ledger uses the network, only when you broadcast, and only to this site: <code>connect-src 'self'</code>. It sends your nickname, public key, that game's moves and a signature. Here is the full policy:</p></li>
+          </ol>
+          <pre class="csp" id="csp" tabindex="0" aria-label="This page's Content Security Policy"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M10 38 H54 M23 38 A9 9 0 0 1 41 38 M16 44 H48 M22 49 H42"/></svg>
+        <span>Golden Country</span>
+      </div>
+      <p class="foot-tag">#DownWithBigBrother</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/#toolbox">All tools</a>
+        <a href="/memory-hole/">Memory Hole</a>
+        <a href="/why/">Why Golden Country</a>
+      </nav>
+      <p class="foot-fine">Chestnut Tree plays on your device. Your keys, games and rating stay there unless you choose to broadcast.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

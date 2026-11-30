@@ -1,0 +1,107 @@
+# Golden Country on Netlify.
+# No build step. The repo root is the site.
+
+[build]
+  publish = "."
+  command = ""
+
+# One server function: the Chestnut Tree ledger. Everything else is static.
+# package.json at the root lists its single dependency. Netlify installs it at deploy
+# and never publishes node_modules.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Site-wide security headers.
+# The CSP matches the meta tag in each page, plus frame-ancestors, which only works as a header.
+# Browsers enforce every policy they receive, and a page must pass all of them.
+# So this site-wide connect-src is the widest any page may ever go: this site, plus Record's
+# timestamp servers and Bitcoin explorers. Every page then narrows it twice: once with its own
+# meta tag, and once with its folder's rule below. The home page ends up at 'self' only.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://a.pool.opentimestamps.org https://b.pool.opentimestamps.org https://a.pool.eternitywall.com https://alice.btc.calendar.opentimestamps.org https://bob.btc.calendar.opentimestamps.org https://finney.calendar.eternitywall.com https://mempool.space https://blockstream.info; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+
+# Per-tool lockdown. Each tool folder gets a second, stricter CSP.
+# Browsers enforce every CSP they receive, so a second header can only tighten, never loosen.
+# Record is the one tool that talks to outside servers. Its rule names each of them.
+# Chestnut Tree talks to one place, this site's own ledger, and only when you broadcast.
+[[headers]]
+  for = "/chestnut-tree/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'self'"
+
+[[headers]]
+  for = "/telescreen/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'none'"
+
+[[headers]]
+  for = "/paperweight/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'none'"
+
+[[headers]]
+  for = "/memory-hole/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'none'"
+
+[[headers]]
+  for = "/chocolate-ration/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'none'"
+
+[[headers]]
+  for = "/oldspeak/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src 'none'"
+
+# Record: three OpenTimestamps calendars to seal, the three that finish proofs, two explorers to check.
+# It sends a blinded fingerprint, never a file. See /record/ots.js.
+[[headers]]
+  for = "/record/*"
+  [headers.values]
+    Content-Security-Policy = "connect-src https://a.pool.opentimestamps.org https://b.pool.opentimestamps.org https://a.pool.eternitywall.com https://alice.btc.calendar.opentimestamps.org https://bob.btc.calendar.opentimestamps.org https://finney.calendar.eternitywall.com https://mempool.space https://blockstream.info"
+
+# Keep the service worker and registry fresh.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/tools.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
+# Long cache for fonts, they never change.
+[[headers]]
+  for = "/shared/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Nothing to publish from these.
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true

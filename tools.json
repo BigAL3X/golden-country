@@ -1,0 +1,139 @@
+{
+  "about": "The Golden Country registry. Add a tool here and it appears on the home page. status is one of: live, next, planned. uses is a short list of real situations. art is an optional picture for the featured first card.",
+  "categories": {
+    "play": "Play",
+    "see": "See",
+    "prove": "Prove",
+    "speak": "Speak",
+    "learn": "Learn"
+  },
+  "tools": [
+    {
+      "id": "chestnut-tree",
+      "name": "Chestnut Tree",
+      "path": "/chestnut-tree/",
+      "category": "play",
+      "status": "live",
+      "reference": "In 1984, Winston plays chess alone at the Chestnut Tree Café. Here the board is yours.",
+      "description": "Play chess against five computer opponents, learn real strategy in fifteen short lessons, and play friends by link. No account. Works offline.",
+      "uses": [
+        "A game on the train with no signal",
+        "Teaching someone to think a move ahead",
+        "A slow game with a friend over a week of messages"
+      ],
+      "art": "/chestnut-tree/board.svg",
+      "network": {
+        "sends": "some",
+        "label": "Sends nothing, unless you post a score"
+      }
+    },
+    {
+      "id": "telescreen",
+      "name": "Telescreen",
+      "path": "/telescreen/",
+      "category": "see",
+      "status": "live",
+      "reference": "In 1984, a screen on every wall watched you back.",
+      "description": "See what every website sees about you, drawn as an eye. Then learn how to blend back into the crowd.",
+      "network": {
+        "sends": "nothing",
+        "label": "Sends nothing"
+      },
+      "uses": [
+        "Before you trust a new browser or VPN",
+        "Finding out why adverts seem to follow you",
+        "Checking a family laptop for leaks"
+      ]
+    },
+    {
+      "id": "paperweight",
+      "name": "Paperweight",
+      "path": "/paperweight/",
+      "category": "prove",
+      "status": "live",
+      "reference": "Winston's glass paperweight held a tiny world the Party could not touch.",
+      "description": "Turn any key or address into a one-of-a-kind paperweight with a name you can say aloud. Catch swapped and mistyped keys at a glance.",
+      "network": {
+        "sends": "nothing",
+        "label": "Sends nothing"
+      },
+      "uses": [
+        "Checking a Bitcoin address before you send",
+        "Confirming a friend's key over a call",
+        "Spotting a swapped address after copy and paste"
+      ]
+    },
+    {
+      "id": "memory-hole",
+      "name": "Memory Hole",
+      "path": "/memory-hole/",
+      "category": "speak",
+      "status": "live",
+      "reference": "The Party dropped inconvenient truths down the memory hole. Here, only you decide what disappears.",
+      "description": "Seal a message or file on your device. Whatever carries it only ever holds gibberish. Only your passphrase opens it.",
+      "network": {
+        "sends": "nothing",
+        "label": "Sends nothing. No server at all"
+      },
+      "uses": [
+        "Sending a Wi-Fi password or a door code",
+        "Passing a recovery code to family",
+        "Sharing a passport scan with a solicitor"
+      ]
+    },
+    {
+      "id": "chocolate-ration",
+      "name": "Chocolate Ration",
+      "path": "/chocolate-ration/",
+      "category": "learn",
+      "status": "live",
+      "reference": "In 1984, the Party cut the chocolate ration, then thanked Big Brother for raising it.",
+      "description": "A short course in money and who controls it. Fiat, gold, digital state money, and the case for Bitcoin, in five rooms.",
+      "uses": [
+        "Explaining inflation to someone in ten minutes",
+        "Understanding what a digital pound could mean",
+        "Seeing why Bitcoin's supply is fixed"
+      ],
+      "network": {
+        "sends": "nothing",
+        "label": "Sends nothing"
+      }
+    },
+    {
+      "id": "record",
+      "name": "Record",
+      "path": "/record/",
+      "category": "prove",
+      "status": "live",
+      "reference": "“Who controls the past controls the future.” The Party rewrote it daily.",
+      "description": "Prove a file or a piece of writing existed, unchanged, on the day you sealed it. Signed by you, dated by Bitcoin.",
+      "network": {
+        "sends": "some",
+        "label": "Sends a blinded fingerprint, never your file"
+      },
+      "uses": [
+        "Proving you wrote something first",
+        "Dating a contract draft or an invention note",
+        "Showing a document was never edited"
+      ]
+    },
+    {
+      "id": "oldspeak",
+      "name": "Oldspeak",
+      "path": "/oldspeak/",
+      "category": "see",
+      "status": "live",
+      "reference": "Oldspeak was plain English, before Newspeak shrank it.",
+      "description": "Paste a headline or a post. See the facts, the frame around them, and what is missing. Then read it in plain words.",
+      "network": {
+        "sends": "nothing",
+        "label": "Sends nothing"
+      },
+      "uses": [
+        "Reading a headline that feels loaded",
+        "Comparing two outlets on one story",
+        "Spotting what a story leaves out"
+      ]
+    }
+  ]
+}

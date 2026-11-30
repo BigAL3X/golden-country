@@ -1,0 +1,9 @@
+{
+  "name": "golden-country",
+  "private": true,
+  "type": "module",
+  "description": "Private tools for life on Airstrip One. The site is static. This file only lists the one dependency of the Chestnut Tree ledger function.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
